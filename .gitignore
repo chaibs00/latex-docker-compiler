@@ -1,0 +1,9 @@
+build/*
+!build/.gitkeep
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.synctex.gz

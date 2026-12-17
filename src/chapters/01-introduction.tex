@@ -1,0 +1,20 @@
+\chapter{Introduction}
+
+\section{Purpose}
+This report is compiled inside a Docker container using \texttt{latexmk}.
+No \TeX{} installation is needed on the host machine.
+
+\section{Build Pipeline}
+Figure~\ref{fig:pipeline} shows how the build works. The \texttt{src/} folder
+is mounted into the container, the final PDF is written to \texttt{build/}, and
+auxiliary files stay inside a Docker volume.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\textwidth]{assets/figures/pipeline.png}
+  \caption{Build pipeline: sources in, PDF out, aux files kept in Docker.}
+  \label{fig:pipeline}
+\end{figure}
+
+\section{Adding Figures}
+Place images in \texttt{src/assets/figures/} and reference them by file name:

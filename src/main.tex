@@ -1,0 +1,56 @@
+\documentclass[12pt,a4paper]{report}
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}                         % Charter font
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\graphicspath{{assets/}{assets/figures/}}
+\definecolor{mainblue}{RGB}{0,82,155}
+\newcommand{\projectname}{Project Name}
+
+% ---------- Headings ----------
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{mainblue}}
+  {\chaptertitlename\ \thechapter}{10pt}
+  {\textcolor{mainblue}{\rule{4pt}{1em}}\hspace{8pt}}
+\titleformat*{\section}{\Large\bfseries\color{mainblue}}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\projectname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\hypersetup{colorlinks=true, linkcolor=mainblue, urlcolor=mainblue}
+
+% ---------- Document ----------
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  % Drop your logo at src/assets/logo.png and it appears here
+  \IfFileExists{assets/logo.png}{\includegraphics[width=4cm]{logo.png}\\[2cm]}{\vspace*{3cm}}
+  {\Huge\bfseries\color{mainblue} \projectname\par}
+  \vspace{1cm}
+  {\Large Report Subtitle\par}
+  \vspace{2cm}
+  {\large Author Name\par}
+  \vfill
+  {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+
+\include{chapters/01-introduction}
+\include{chapters/02-conclusion}
+
+\end{document}

@@ -1,0 +1,27 @@
+name: latex-report
+
+services:
+  # One-time compile
+  latex:
+    build:
+      context: .
+    image: my-latex
+    container_name: latex-build
+    volumes:
+      - ../:/workdir
+      - latex-aux:/aux
+
+  # Continuous compile (recompiles on every save)
+  latex-watch:
+    build:
+      context: .
+    image: my-latex
+    container_name: latex-watch
+    profiles: ["watch"]
+    volumes:
+      - ../:/workdir
+      - latex-aux:/aux
+    command: ["-r", "/workdir/.latexmkrc", "-pvc", "-view=none"]
+
+volumes:
+  latex-aux:
